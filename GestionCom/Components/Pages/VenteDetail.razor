@@ -104,6 +104,14 @@ else if (vente is not null)
                         <dd>@DisplayDate(vente.DateLivraison)</dd>
                     </div>
                     <div>
+                        <dt>Créée par</dt>
+                        <dd class="vente-detail-creator">
+                            <span class="vente-detail-creator-avatar"
+                                  title="@GetCreatorLabel(vente.CreatorUsername)">@GetCreatorInitial(vente.CreatorUsername)</span>
+                            <span>@(string.IsNullOrWhiteSpace(vente.CreatorUsername) ? "Inconnu" : vente.CreatorUsername)</span>
+                        </dd>
+                    </div>
+                    <div>
                         <dt>Note</dt>
                         <dd>@DisplayValue(vente.Note)</dd>
                     </div>
@@ -284,6 +292,12 @@ else if (vente is not null)
             isDelivering = false;
         }
     }
+
+    private static string GetCreatorInitial(string? username)
+        => string.IsNullOrWhiteSpace(username) ? "?" : username.Trim()[0].ToString().ToUpperInvariant();
+
+    private static string GetCreatorLabel(string? username)
+        => string.IsNullOrWhiteSpace(username) ? "Créateur inconnu" : $"Créée par {username}";
 
     private static string DisplayValue(string? value)
         => string.IsNullOrWhiteSpace(value) ? "—" : value;
