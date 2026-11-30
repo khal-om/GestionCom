@@ -490,3 +490,11 @@
         width: 100%;
     }
 }
+
+
+/* Sale creator identity */
+.vente-detail-creator {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+}
