@@ -7,6 +7,7 @@ namespace GestionCom.DTOs.Vente
         public string? FactureNumber { get; set; }
         public int ClientId { get; set; }
         public string ClientName { get; set; } = null!;
+        public string? CreatorUsername { get; set; }
         public string? ClientEmail { get; set; }
         public string? ClientTelephone { get; set; }
         public string? ClientPortable { get; set; }
