@@ -51,6 +51,7 @@
                         <th class="sortable-th @(sortColumn == "ClientName" ? "sorted-th" : "")" @onclick='() => SortBy("ClientName")'>
                             Client <span class="sort-icon">@SortIcon("ClientName")</span>
                         </th>
+                        <th class="creator-column">Créée par</th>
                         <th class="sortable-th @(sortColumn == "DateVente" ? "sorted-th" : "")" @onclick='() => SortBy("DateVente")'>
                             Date <span class="sort-icon">@SortIcon("DateVente")</span>
                         </th>
@@ -79,6 +80,11 @@
                             <td>#@vente.Id</td>
                             <td>
                                 <div class="ventes-name">@vente.ClientName</div>
+                            </td>
+                            <td class="creator-column">
+                                <span class="vente-creator-avatar"
+                                      title="@GetCreatorLabel(vente.CreatorUsername)"
+                                      aria-label="@GetCreatorLabel(vente.CreatorUsername)">@GetCreatorInitial(vente.CreatorUsername)</span>
                             </td>
                             <td>@vente.DateVente.ToString("dd/MM/yyyy")</td>
                             <td>
@@ -184,6 +190,12 @@
             GoToDetail(venteId);
         }
     }
+
+    private static string GetCreatorInitial(string? username)
+        => string.IsNullOrWhiteSpace(username) ? "?" : username.Trim()[0].ToString().ToUpperInvariant();
+
+    private static string GetCreatorLabel(string? username)
+        => string.IsNullOrWhiteSpace(username) ? "Créateur inconnu" : $"Créée par {username}";
 
     private static string GetPaymentStatusClass(string status)
         => status switch
