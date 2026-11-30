@@ -58,6 +58,10 @@ namespace GestionCom.Services
                     FactureNumber = v.FactureNumber,
                     ClientId = v.ClientId,
                     ClientName = v.Client.Name,
+                    CreatorUsername = _context.Users.IgnoreQueryFilters()
+                        .Where(u => u.Id == v.CreatedBy)
+                        .Select(u => u.Username)
+                        .FirstOrDefault(),
                     ClientEmail = v.Client.Email,
                     ClientTelephone = v.Client.Telephone,
                     ClientPortable = v.Client.Portable,
