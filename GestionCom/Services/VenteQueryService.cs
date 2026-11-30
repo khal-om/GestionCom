@@ -27,6 +27,10 @@ namespace GestionCom.Services
                     Id = v.Id,
                     ClientId = v.ClientId,
                     ClientName = v.Client.Name,
+                    CreatorUsername = _context.Users.IgnoreQueryFilters()
+                        .Where(u => u.Id == v.CreatedBy)
+                        .Select(u => u.Username)
+                        .FirstOrDefault(),
                     DateVente = v.DateVente,
                     // Present TotalAmount including TVA (19%) and use rounding to avoid precision issues
                     TotalAmount = decimal.Round(v.TotalAmount * 1.19m, 3, MidpointRounding.AwayFromZero),
