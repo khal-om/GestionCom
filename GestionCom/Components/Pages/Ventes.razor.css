@@ -170,3 +170,28 @@
         width: 100%;
     }
 }
+
+
+/* Sale creator identity */
+.ventes-table th.creator-column,
+.ventes-table td.creator-column {
+    width: 5.25rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    text-align: center;
+}
+
+.vente-creator-avatar,
+.vente-detail-creator-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gc-accent) 0%, #4f46e5 100%);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
